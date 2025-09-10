@@ -1,0 +1,53 @@
+#!/usr/bin/env sh
+
+mkdir -p build
+cd build
+
+if [ "$(uname)" = "Darwin" ]; then
+
+
+    if [ "$(arch)" = "arm64" ]; then
+    	HOMEBREW_PREFIX=/opt/homebrew
+    	PATH="/opt/R/arm64/bin:${PATH}"
+    else
+    	HOMEBREW_PREFIX=/usr/local
+    fi
+
+    export CPPFLAGS="-I${HOMEBREW_PREFIX}/include"
+    export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+    export LDFLAGS="-L${HOMEBREW_PREFIX}/lib"
+
+    ../configure                                                   \
+    --with-blas="-L${HOMEBREW_PREFIX}/opt/openblas/lib -lopenblas" \
+    --with-lapack="-L/${HOMEBREW_PREFIX}/opt/lapack/lib -llapack"  \
+    --with-cairo                                                   \
+    --with-readline                                                \
+    --enable-R-shlib                                               \
+    --enable-R-profiling                                           \
+    --enable-memory-profiling                                      \
+    --disable-R-framework                                          \
+    --without-internal-tzcode                                      \
+    --without-recommended-packages                                 \
+    --x-libraries=/opt/X11/lib                                     \
+    --x-includes=/opt/X11/include                                  \
+    --prefix="${PREFIX}"                                           \
+    "$@"
+
+fi
+
+# Be compatible with git checkouts
+sed 's/ svnonly//g' Makefile > Makefile.tmp
+mv Makefile.tmp Makefile
+
+(cd doc/manual && make front-matter html-non-svn)
+
+# Create the SVN-REVISION file
+{
+    printf '%s' 'Revision: '
+    git log --format=%B -n 1 \
+      | grep "^git-svn-id"    \
+      | sed -E 's/^git-svn-id: https:\/\/svn.r-project.org\/R\/[^@]*@([0-9]+).*$/\1/'
+
+    printf '%s' 'Last Changed Date: '
+    git log -1 --pretty=format:"%ad" --date=iso | cut -d' ' -f1
+} > SVN-REVISION

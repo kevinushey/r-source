@@ -1,0 +1,24 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "R: Configure",
+			"command": "bash",
+			"args": ["tools/configure"],
+			"problemMatcher": []
+		},
+		{
+			"label": "R: Generate SVN-REVISION",
+			"command": "bash",
+			"args": ["tools/generate-svn-revision"],
+			"problemMatcher": []
+		},
+		{
+			"label": "R: Build",
+			"command": "make",
+			"args": ["-C", "build", "-j8"],
+			"problemMatcher": "$gcc",
+			"group": "build"
+		}
+	]
+}
