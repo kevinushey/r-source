@@ -3,7 +3,18 @@
 mkdir -p build
 cd build
 
-if [ "$(uname)" = "Darwin" ]; then
+if [ "$(uname)" = "Linux" ]; then
+
+    ../configure                   \
+    --with-cairo                   \
+    --with-readline                \
+    --without-recommended-packages \
+    --enable-R-shlib               \
+    --enable-R-profiling           \
+    --enable-memory-profiling      \
+    "$@"
+
+elif [ "$(uname)" = "Darwin" ]; then
 
 
     if [ "$(arch)" = "arm64" ]; then
@@ -30,7 +41,6 @@ if [ "$(uname)" = "Darwin" ]; then
     --without-recommended-packages                                 \
     --x-libraries=/opt/X11/lib                                     \
     --x-includes=/opt/X11/include                                  \
-    --prefix="${PREFIX}"                                           \
     "$@"
 
 fi
@@ -44,10 +54,13 @@ mv Makefile.tmp Makefile
 # Create the SVN-REVISION file
 {
     printf '%s' 'Revision: '
-    git log --format=%B -n 1 \
-      | grep "^git-svn-id"    \
-      | sed -E 's/^git-svn-id: https:\/\/svn.r-project.org\/R\/[^@]*@([0-9]+).*$/\1/'
+    git log --format=%B    \
+        | grep "^git-svn-id" \
+        | head -1            \
+        | cut -d '@' -f 2    \
+        | cut -d ' ' -f 1
 
     printf '%s' 'Last Changed Date: '
-    git log -1 --pretty=format:"%ad" --date=iso | cut -d' ' -f1
+    git log -1 --pretty=format:"%ad" --date=iso \
+        | cut -d' ' -f1
 } > SVN-REVISION

@@ -8,17 +8,17 @@
 			"problemMatcher": []
 		},
 		{
-			"label": "R: Generate SVN-REVISION",
-			"command": "bash",
-			"args": ["tools/generate-svn-revision"],
-			"problemMatcher": []
-		},
-		{
 			"label": "R: Build",
 			"command": "make",
 			"args": ["-C", "build", "-j8"],
 			"problemMatcher": "$gcc",
 			"group": "build"
+		},
+		{
+			"label": "R: Run",
+			"type": "shell",
+			"command": "./build/bin/R",
+			"problemMatcher": []
 		}
 	]
 }
