@@ -15,6 +15,12 @@
 			"group": "build"
 		},
 		{
+			"label": "R: Check",
+			"command": "make",
+			"args": ["-C", "build", "check"],
+			"problemMatcher": "$gcc"
+		},
+		{
 			"label": "R: Run",
 			"type": "shell",
 			"command": "./build/bin/R",
