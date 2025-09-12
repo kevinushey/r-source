@@ -6,9 +6,11 @@
     "configurations": [
         {
             "name": "Run R",
-            "type": "node",
+            "type": "bashdb",
+            "program": "build/bin/R",
+            "args": ["--no-save"],
             "request": "launch",
-            "preLaunchTask": "R: Run",
+            "terminalKind": "integrated"
         }
     ]
 }
