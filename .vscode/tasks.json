@@ -8,23 +8,17 @@
 			"problemMatcher": []
 		},
 		{
-			"label": "R: Generate Compilation Database",
-			"command": "bash",
-			"args": ["tools/generate-compilation-database"],
-			"problemMatcher": []
-		},
-		{
 			"label": "R: Build",
 			"command": "make",
 			"args": ["-C", "build", "-j8"],
-			"problemMatcher": "$gcc",
+			"problemMatcher": "$msCompile",
 			"group": "build"
 		},
 		{
 			"label": "R: Check",
 			"command": "make",
 			"args": ["-C", "build", "check"],
-			"problemMatcher": "$gcc"
+			"problemMatcher": "$msCompile"
 		},
 		{
 			"label": "R: Run",

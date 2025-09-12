@@ -2,19 +2,22 @@
 
 : "${BUILDDIR:=build}"
 
+CONFIGURE="$(pwd)/configure"
+
 mkdir -p "${BUILDDIR}"
 cd "${BUILDDIR}"
 
+
 if [ "$(uname)" = "Linux" ]; then
 
-    ../configure                   \
-    --with-cairo                   \
-    --with-readline                \
-    --without-recommended-packages \
-    --enable-R-shlib               \
-    --enable-R-profiling           \
-    --enable-memory-profiling      \
-    "$@"
+    "${CONFIGURE}"                     \
+        --with-cairo                   \
+        --with-readline                \
+        --without-recommended-packages \
+        --enable-R-shlib               \
+        --enable-R-profiling           \
+        --enable-memory-profiling      \
+        "$@"
 
 elif [ "$(uname)" = "Darwin" ]; then
 
@@ -30,20 +33,20 @@ elif [ "$(uname)" = "Darwin" ]; then
     export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
     export LDFLAGS="-L${HOMEBREW_PREFIX}/lib"
 
-    ../configure                                                   \
-    --with-blas="-L${HOMEBREW_PREFIX}/opt/openblas/lib -lopenblas" \
-    --with-lapack="-L/${HOMEBREW_PREFIX}/opt/lapack/lib -llapack"  \
-    --with-cairo                                                   \
-    --with-readline                                                \
-    --enable-R-shlib                                               \
-    --enable-R-profiling                                           \
-    --enable-memory-profiling                                      \
-    --disable-R-framework                                          \
-    --without-internal-tzcode                                      \
-    --without-recommended-packages                                 \
-    --x-libraries=/opt/X11/lib                                     \
-    --x-includes=/opt/X11/include                                  \
-    "$@"
+    "${CONFIGURE}"                                                     \
+        --with-blas="-L${HOMEBREW_PREFIX}/opt/openblas/lib -lopenblas" \
+        --with-lapack="-L/${HOMEBREW_PREFIX}/opt/lapack/lib -llapack"  \
+        --with-cairo                                                   \
+        --with-readline                                                \
+        --enable-R-shlib                                               \
+        --enable-R-profiling                                           \
+        --enable-memory-profiling                                      \
+        --disable-R-framework                                          \
+        --without-internal-tzcode                                      \
+        --without-recommended-packages                                 \
+        --x-libraries=/opt/X11/lib                                     \
+        --x-includes=/opt/X11/include                                  \
+        "$@"
 
 fi
 

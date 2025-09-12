@@ -1,0 +1,2 @@
+-Isrc/include
+-DR_INLINE=inline
