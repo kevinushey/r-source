@@ -1,0 +1,19 @@
+#!/usr/bin/env Rscript
+
+for (file in commandArgs(trailingOnly = TRUE)) {
+  
+  old <- readLines(file, warn = FALSE)
+  new <- old
+  
+  new <- gsub("^[ ]{24}(?! )", "\t\t\t",   new, perl = TRUE)
+  new <- gsub("^[ ]{20}(?! )", "\t\t    ", new, perl = TRUE)
+  new <- gsub("^[ ]{16}(?! )", "\t\t",     new, perl = TRUE)
+  new <- gsub("^[ ]{12}(?! )", "\t    ",   new, perl = TRUE)
+  new <- gsub("^[ ]{8}(?! )",  "\t",       new, perl = TRUE)
+  
+  if (!identical(old, new)) {
+    writeLines(paste("==> Updating", file))
+    writeLines(new, con = file)
+  }
+  
+}

@@ -1,5 +1,6 @@
 {
+    "editor.detectIndentation": false,
     "editor.indentSize": 4,
-    "editor.tabSize": 8,
     "editor.renderWhitespace": "all",
+    "editor.tabSize": 8,
 }
