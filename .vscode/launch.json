@@ -6,11 +6,13 @@
     "configurations": [
         {
             "name": "Run R",
-            "type": "bashdb",
-            "program": "build/bin/R",
-            "args": ["--no-save"],
+            "type": "lldb",
             "request": "launch",
-            "terminalKind": "integrated"
+            "program": "${workspaceFolder}/build/bin/exec/R",
+            "env": {
+                "R_HOME": "${workspaceFolder}/build",
+                "LD_LIBRARY_PATH": "${workspaceFolder}/build/lib"
+            }
         }
     ]
 }

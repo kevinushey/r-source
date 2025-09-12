@@ -1,30 +1,40 @@
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"label": "R: Configure",
-			"command": "bash",
-			"args": ["tools/configure"],
-			"problemMatcher": []
-		},
-		{
-			"label": "R: Build",
-			"command": "make",
-			"args": ["-C", "build", "-j8"],
-			"problemMatcher": "$msCompile",
-			"group": "build"
-		},
-		{
-			"label": "R: Check",
-			"command": "make",
-			"args": ["-C", "build", "check"],
-			"problemMatcher": "$msCompile"
-		},
-		{
-			"label": "R: Run",
-			"type": "shell",
-			"command": "./build/bin/R",
-			"problemMatcher": []
-		}
-	]
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "R: Configure",
+            "command": "bash",
+            "args": [
+                "tools/configure"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "R: Build",
+            "command": "make",
+            "args": [
+                "-C",
+                "build",
+                "-j8"
+            ],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "R: Check",
+            "command": "make",
+            "args": [
+                "-C",
+                "build",
+                "check"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "R: Run",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/bin/R",
+            "problemMatcher": "$msCompile",
+        }
+    ]
 }
