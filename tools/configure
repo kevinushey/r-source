@@ -1,7 +1,9 @@
 #!/usr/bin/env sh
 
-mkdir -p build
-cd build
+: "${BUILDDIR:=build}"
+
+mkdir -p "${BUILDDIR}"
+cd "${BUILDDIR}"
 
 if [ "$(uname)" = "Linux" ]; then
 

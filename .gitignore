@@ -1,3 +1,4 @@
-/build
-/SVN-REVISION
+/build*
+/compile_commands.json
 /patches
+/SVN-REVISION

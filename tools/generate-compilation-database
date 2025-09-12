@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+
+BUILDDIR=build-tmp ./tools/configure
+bear -- make -C build-tmp -j8
